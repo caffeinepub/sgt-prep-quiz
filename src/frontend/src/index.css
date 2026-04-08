@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    --background: 0.99 0.005 260;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.45 0.2 265;
+    --primary-foreground: 0.98 0.005 265;
+
+    --secondary: 0.95 0.01 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.95 0.01 260;
+    --muted-foreground: 0.5 0.01 260;
+
+    --accent: 0.65 0.16 70;
+    --accent-foreground: 0.98 0.005 70;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.45 0.2 265;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0.005 260;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.45 0.2 265;
+    --sidebar-primary-foreground: 0.98 0.005 265;
+    --sidebar-accent: 0.95 0.01 260;
+    --sidebar-accent-foreground: 0.25 0.01 260;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.45 0.2 265;
+  }
+
+  .dark {
+    /* NYPD dark: near-black with deep blue tint */
+    --background: 0.1 0.015 265;
+    --foreground: 0.93 0.008 260;
+    --card: 0.15 0.02 265;
+    --card-foreground: 0.93 0.008 260;
+    --popover: 0.18 0.02 265;
+    --popover-foreground: 0.93 0.008 260;
+
+    /* NYPD blue primary */
+    --primary: 0.52 0.24 265;
+    --primary-foreground: 0.98 0.005 265;
+
+    --secondary: 0.18 0.02 265;
+    --secondary-foreground: 0.82 0.01 260;
+    --muted: 0.2 0.015 265;
+    --muted-foreground: 0.55 0.01 260;
+
+    /* Amber accent for correct answers */
+    --accent: 0.72 0.18 70;
+    --accent-foreground: 0.1 0.015 265;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    --border: 0.24 0.025 265;
+    --input: 0.24 0.025 265;
+    --ring: 0.72 0.18 70;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.17 0.01 260;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.5 0.22 265;
+    --sidebar-primary-foreground: 0.92 0.005 265;
+    --sidebar-accent: 0.2 0.01 260;
+    --sidebar-accent-foreground: 0.82 0.01 260;
+    --sidebar-border: 0.26 0.01 265;
+    --sidebar-ring: 0.65 0.18 70;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-hero {
+    @apply text-4xl md:text-5xl font-bold tracking-tight;
+  }
+
+  .text-section-lg {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+
+  .text-section {
+    @apply text-lg md:text-xl font-semibold tracking-tight;
+  }
+
+  .text-label {
+    @apply text-xs font-semibold tracking-widest uppercase;
+  }
+
+  .card-elevated {
+    @apply rounded-lg border border-border shadow-md;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium transition-smooth hover:opacity-90 active:scale-95;
+  }
+
+  /* Quiz-specific: choice option card */
+  .choice-card {
+    @apply rounded-md border border-border bg-card text-card-foreground p-4 cursor-pointer transition-all duration-200;
+    @apply hover:border-primary/60 hover:bg-primary/5;
+  }
+
+  .choice-card-selected {
+    @apply border-primary bg-primary/10 shadow-md;
+  }
+
+  .choice-card-correct {
+    @apply border-accent bg-accent/10;
+  }
+
+  .choice-card-incorrect {
+    @apply border-destructive bg-destructive/10;
+  }
+
+  /* NYPD badge border accent for question card */
+  .question-card {
+    @apply rounded-lg border-2 bg-card shadow-elevated;
+    border-color: oklch(0.52 0.24 265 / 0.5);
+  }
+
+  /* Difficulty badge variants */
+  .badge-easy {
+    @apply text-label px-2 py-0.5 rounded text-xs;
+    background: oklch(0.45 0.14 145 / 0.2);
+    color: oklch(0.65 0.14 145);
+    border: 1px solid oklch(0.45 0.14 145 / 0.35);
+  }
+
+  .badge-medium {
+    @apply text-label px-2 py-0.5 rounded text-xs;
+    background: oklch(0.52 0.24 265 / 0.15);
+    color: oklch(0.72 0.2 265);
+    border: 1px solid oklch(0.52 0.24 265 / 0.4);
+  }
+
+  .badge-hard {
+    @apply text-label px-2 py-0.5 rounded text-xs;
+    background: oklch(0.55 0.22 25 / 0.15);
+    color: oklch(0.72 0.2 25);
+    border: 1px solid oklch(0.55 0.22 25 / 0.4);
+  }
+
+  /* Topic badge */
+  .badge-topic {
+    @apply text-label px-2 py-0.5 rounded text-xs bg-muted text-muted-foreground border border-border;
+  }
+}

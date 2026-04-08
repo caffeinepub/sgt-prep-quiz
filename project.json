@@ -1,0 +1,21 @@
+{
+  "overview": "An NYPD Sergeant exam prep app that generates random multiple-choice questions from the NYPD Patrol Guide, with instant feedback, score tracking, and session statistics.",
+  "features": [
+    "Random multiple-choice questions from NYPD Patrol Guide",
+    "Immediate answer feedback with explanations",
+    "Running score and session statistics",
+    "Topic categories and difficulty levels",
+    "No-repeat random question selection",
+    "Restart and Next question controls"
+  ],
+  "category": "tool",
+  "tags": [
+    "nypd",
+    "exam-prep",
+    "quiz",
+    "patrol-guide",
+    "sergeant-test",
+    "law-enforcement"
+  ],
+  "last_updated": "2026-04-08T21:06:41.528Z"
+}

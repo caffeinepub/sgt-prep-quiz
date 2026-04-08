@@ -1,0 +1,77 @@
+type Topic = 
+ variant {
+   administrativeGuide;
+   criminalProcedure;
+   other: text;
+   penalLaw;
+   procedures;
+   rulesOfConduct;
+   supervisoryPrinciples;
+ };
+type Timestamp = int;
+type SessionRecord = 
+ record {
+   answers: vec SessionAnswer;
+   difficulty: opt Difficulty;
+   endTime: Timestamp;
+   id: nat;
+   startTime: Timestamp;
+   topic: opt Topic;
+   totalAnswered: nat;
+   totalCorrect: nat;
+ };
+type SessionAnswer = 
+ record {
+   correct: bool;
+   questionId: QuestionId;
+   selectedKey: text;
+ };
+type Score = 
+ record {
+   totalAnswered: nat;
+   totalCorrect: nat;
+ };
+type QuestionId = nat;
+type Question = 
+ record {
+   choices: vec Choice;
+   correctChoiceLabel: text;
+   difficulty: Difficulty;
+   explanation: text;
+   id: QuestionId;
+   "text": text;
+   topic: Topic;
+ };
+type Difficulty = 
+ variant {
+   easy;
+   hard;
+   medium;
+ };
+type Choice = 
+ record {
+   key: text;
+   "text": text;
+ };
+type AnswerResult = 
+ record {
+   correctChoiceLabel: text;
+   explanation: text;
+   isCorrect: bool;
+   questionId: QuestionId;
+ };
+service : {
+  addQuestion: ("text": text, topic: Topic, difficulty: Difficulty, choices:
+   vec Choice, correctChoiceLabel: text, explanation: text) -> (QuestionId);
+  endSession: (sessionId: nat) -> ();
+  getMyHistory: () -> (vec SessionRecord) query;
+  getMyScore: () -> (Score) query;
+  getQuestion: (id: QuestionId) -> (opt Question) query;
+  getRandomQuestion: (difficultyFilter: opt Difficulty, topicFilter:
+   opt Topic) -> (opt Question);
+  listQuestions: () -> (vec Question) query;
+  startSession: (topicFilter: opt Topic, difficultyFilter: opt Difficulty) ->
+   (nat);
+  submitAnswer: (questionId: QuestionId, choiceLabel: text) ->
+   (opt AnswerResult);
+}

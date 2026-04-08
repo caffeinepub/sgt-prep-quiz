@@ -1,0 +1,101 @@
+// Version: 1.0.0
+type ActiveSession__390874729 =
+  {
+    var answers : [SessionAnswer__943083091];
+    difficulty : ?Difficulty__79495003;
+    id : Nat;
+    startTime : Timestamp__99991719;
+    topic : ?Topic__96883819
+  };
+type Choice__277704063 = {key : Text; text : Text};
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Difficulty__79495003 = {#easy; #hard; #medium};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type QuestionId__248447749 = QuestionId__77764146;
+type QuestionId__77764146 = Nat;
+type Question__290945081 =
+  {
+    choices : [Choice__277704063];
+    correctChoiceLabel : Text;
+    difficulty : Difficulty__79495003;
+    explanation : Text;
+    id : QuestionId__248447749;
+    text : Text;
+    topic : Topic__96883819
+  };
+type Score__193704369 = {totalAnswered : Nat; totalCorrect : Nat};
+type SessionAnswer__943083091 =
+  {correct : Bool; questionId : QuestionId__248447749; selectedKey : Text};
+type SessionRecord__33824003 =
+  {
+    answers : [SessionAnswer__943083091];
+    difficulty : ?Difficulty__79495003;
+    endTime : Timestamp__99991719;
+    id : Nat;
+    startTime : Timestamp__99991719;
+    topic : ?Topic__96883819;
+    totalAnswered : Nat;
+    totalCorrect : Nat
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__99991719 = Timestamp__301639476;
+type Topic__96883819 =
+  {
+    #administrativeGuide;
+    #criminalProcedure;
+    #other : Text;
+    #penalLaw;
+    #procedures;
+    #rulesOfConduct;
+    #supervisoryPrinciples
+  };
+actor {
+  stable RECENT_WINDOW : Nat;
+  stable activeSessions :
+    {
+      var root : Node__46230540<Principal, ActiveSession__390874729>;
+      var size : Nat__490723111
+    };
+  stable var nextQuestionId : Nat;
+  stable var nextSessionId : Nat;
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Question__290945081]];
+      var elementIndex : Nat__490723111
+    };
+  stable recentIds :
+    {
+      var root : Node__92254746<QuestionId__248447749>;
+      var size : Nat__490723111
+    };
+  stable recentQueue :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?QuestionId__248447749]];
+      var elementIndex : Nat__490723111
+    };
+  stable scores :
+    {
+      var root : Node__46230540<Principal, Score__193704369>;
+      var size : Nat__490723111
+    };
+  stable sessionHistory :
+    {
+      var root : Node__46230540<Principal, [SessionRecord__33824003]>;
+      var size : Nat__490723111
+    }
+};
